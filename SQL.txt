@@ -1,0 +1,13 @@
+CREATE DATABASE simple_form;
+
+USE simple_form;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    email VARCHAR(100),
+    profession VARCHAR(100),
+    gender VARCHAR(20),
+    school VARCHAR(150)
+);

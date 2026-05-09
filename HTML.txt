@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Form</title>
+</head>
+<body>
+
+<h2>User Form</h2>
+
+<form action="save.php" method="POST">
+    Name: <input type="text" name="name"><br><br>
+    Age: <input type="number" name="age"><br><br>
+    Email: <input type="email" name="email"><br><br>
+    Profession: <input type="text" name="profession"><br><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Web Form | Join Us</title>
+    <meta name="description" content="A professional and sleek user registration form.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="form-container">
+        <div class="form-header">
+            <h1>Create an Account</h1>
+            <p>Join our platform today and unlock new possibilities.</p>
+        </div>
+
+        <form action="save.php" method="POST" id="registrationForm">
+            <div class="input-group">
+                <label for="name">Full Name</label>
+                <div class="input-wrapper">
+                    <input type="text" id="name" name="name" placeholder="John Doe" required autocomplete="name">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="age">Age</label>
+                <div class="input-wrapper">
+                    <input type="number" id="age" name="age" placeholder="25" required min="1" max="120">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required autocomplete="email">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="profession">Profession</label>
+                <div class="input-wrapper">
+                    <input type="text" id="profession" name="profession" placeholder="Software Engineer" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                    <label class="radio-label"><input type="radio" name="gender" value="Male" required> Male</label>
+                    <label class="radio-label"><input type="radio" name="gender" value="Female" required> Female</label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="school">School</label>
+                <div class="input-wrapper">
+                    <select id="school" name="school" required>
+                        <option value="" disabled selected>Select your school</option>
+                        <option value="Madina Central College" data-gender="both">Madina Central College</option>
+                        <option value="Trinity College" data-gender="Male">Trinity College</option>
+                        <option value="St Anthony's College" data-gender="Male">St Anthony's College</option>
+                        <option value="Girls High School" data-gender="Female">Girls High School</option>
+                        <option value="Mahamaya Central College" data-gender="Female">Mahamaya Central College</option>
+                        <option value="Bishop's College Kandy" data-gender="Male">Bishop's College Kandy</option>
+                    </select>
+                    <div class="select-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="consent" required>
+                    I consent to data collection
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span>Submit Details</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // Subtle micro-interactions for the form
+        const form = document.getElementById('registrationForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function() {
+            submitBtn.classList.add('loading');
+            submitBtn.innerHTML = '<span>Processing...</span><div class="spinner"></div>';
+        });
+
+        // Dynamic filtering for schools
+        const genderRadios = document.querySelectorAll('input[name="gender"]');
+        const schoolSelect = document.getElementById('school');
+        const allOptions = Array.from(schoolSelect.options);
+
+        genderRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                const selectedGender = this.value;
+                
+                // Clear existing options except the first one
+                schoolSelect.innerHTML = '';
+                schoolSelect.appendChild(allOptions[0]); // Add "Select your school"
+                
+                // Filter and add relevant options
+                allOptions.slice(1).forEach(option => {
+                    const optionGender = option.getAttribute('data-gender');
+                    if (optionGender === 'both' || optionGender === selectedGender) {
+                        schoolSelect.appendChild(option);
+                    }
+                });
+                
+                // Reset select value
+                schoolSelect.value = "";
+            });
+        });
+    </script>
+</body>
+</html>
